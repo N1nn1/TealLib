@@ -5,9 +5,10 @@
   "mixins": [
     "AbstractContainerMenuMixin",
     "AxolotlMixin",
-    "BucketableMixin",
     "BiomeMixin",
+    "BucketableMixin",
     "EntityMixin",
+    "InventoryChangeTriggerMixin",
     "InventoryMixin",
     "ItemEntityMixin",
     "ItemStackMixin",
