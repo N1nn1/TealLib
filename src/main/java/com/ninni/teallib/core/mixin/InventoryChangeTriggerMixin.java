@@ -19,7 +19,7 @@ public abstract class InventoryChangeTriggerMixin {
 
     @Inject(method = "trigger(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/item/ItemStack;)V", at = @At("TAIL"))
     private void s$trigger(ServerPlayer player, Inventory inventory, ItemStack stack, CallbackInfo ci) {
-        TealCriteriaTriggers.BLOCK_VARIANT.get().trigger(player, stack);
+        TealCriteriaTriggers.COMPOMENT_TRIGGER.get().trigger(player, stack);
     }
 
 }
