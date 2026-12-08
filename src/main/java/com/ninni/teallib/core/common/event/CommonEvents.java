@@ -48,10 +48,10 @@ public class CommonEvents {
         AgeableMob child = event.getChild();
         if (!event.isCanceled() && child != null) {
             if (event.getParentA().level() instanceof ServerLevel serverLevel) {
-                VariantAttachments.setRandomBabyVariant(serverLevel, event.getParentA(), event.getParentB(), child);
+                VariantAttachments.setRandomBabyVariant(serverLevel, event.getParentA(), event.getParentB(), child, true);
             } else {
                 if (event.getParentB().level() instanceof ServerLevel serverLevel) {
-                    VariantAttachments.setRandomBabyVariant(serverLevel, event.getParentA(), event.getParentB(), child);
+                    VariantAttachments.setRandomBabyVariant(serverLevel, event.getParentA(), event.getParentB(), child, true);
                 }
             }
         }

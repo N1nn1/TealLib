@@ -71,28 +71,31 @@ public final class VariantAttachments {
     }
 
     @Nullable
-    public static Entity getRandomBabyWithVariant(EntityType<?> type, ServerLevel serverLevel, Entity parentA, @Nullable Entity parentB) {
+    public static Entity getRandomBabyWithVariant(EntityType<?> type, ServerLevel serverLevel, Entity parentA, @Nullable Entity parentB, boolean assignNaturally) {
         Entity baby = type.create(serverLevel);
-        if (baby != null) setRandomBabyVariant(serverLevel, parentA, parentB, baby);
+        if (baby != null) setRandomBabyVariant(serverLevel, parentA, parentB, baby, assignNaturally);
         return baby;
     }
 
     @Nullable
-    public static AgeableMob getRandomAgeableBabyWithVariant(EntityType<?> type, ServerLevel serverLevel, Entity parentA, @Nullable Entity parentB) {
-        Entity baby = getRandomBabyWithVariant(type, serverLevel, parentA, parentB);
+    public static AgeableMob getRandomAgeableBabyWithVariant(EntityType<?> type, ServerLevel serverLevel, Entity parentA, @Nullable Entity parentB, boolean assignNaturally) {
+        Entity baby = getRandomBabyWithVariant(type, serverLevel, parentA, parentB, assignNaturally);
         if (baby instanceof AgeableMob ageableMob) return ageableMob;
         return null;
     }
 
-    public static void setRandomBabyVariant(ServerLevel serverLevel, Entity parentA, @Nullable Entity parentB, Entity baby) {
+    public static void setRandomBabyVariant(ServerLevel serverLevel, Entity parentA, @Nullable Entity parentB, Entity baby, boolean assignNaturally) {
         if (isEntityValid(baby.getType())) {
             baby.setPos(parentA.position());
             boolean bExists = parentB != null && VariantAttachments.has(parentB);
             boolean aExists = VariantAttachments.has(parentA);
-            if ((aExists || bExists) && serverLevel.random.nextBoolean()) {
+
+            boolean b = serverLevel.random.nextBoolean();
+            boolean b1 = aExists || bExists;
+            if (b1 && (!assignNaturally || b)) {
                 ResourceLocation variant;
 
-                if (parentB != null && VariantAttachments.has(parentB) && aExists) {
+                if (bExists && aExists) {
                     if (serverLevel.random.nextBoolean()) variant = VariantAttachments.get(parentA);
                     else variant = VariantAttachments.get(parentB);
                 } else {
@@ -107,7 +110,9 @@ public final class VariantAttachments {
                         VariantAttachments.set(baby, variant);
                     }
                 }
-            } else VariantManager.assignNaturally(baby, serverLevel);
+            } else {
+                VariantManager.assignNaturally(baby, serverLevel);
+            }
         }
     }
 
